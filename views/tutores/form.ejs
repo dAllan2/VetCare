@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= tutor._id ? 'Editar' : 'Novo' %> tutor | VetCare</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-dark navbar-vetcare">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="/">🐾 VetCare</a>
+      <a class="nav-link text-white" href="/tutores">Voltar aos tutores</a>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <h1 class="h2 mb-4"><%= tutor._id ? 'Editar tutor' : 'Novo tutor' %></h1>
+
+    <% if (erros.length > 0) { %>
+      <div class="alert alert-danger">
+        <ul class="mb-0">
+          <% erros.forEach((erro) => { %>
+            <li><%= erro %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form
+      action="<%= tutor._id ? `/tutores/${tutor._id}?_method=PUT` : '/tutores' %>"
+      method="POST"
+      class="card card-body shadow-sm">
+
+      <label class="form-label" for="nome">Nome *</label>
+      <input
+        class="form-control mb-3"
+        id="nome"
+        name="nome"
+        value="<%= tutor.nome || '' %>"
+        required>
+
+      <label class="form-label" for="telefone">Telefone *</label>
+      <input
+        class="form-control mb-3"
+        id="telefone"
+        name="telefone"
+        value="<%= tutor.telefone || '' %>"
+        required>
+
+      <label class="form-label" for="email">E-mail</label>
+      <input
+        class="form-control mb-3"
+        id="email"
+        name="email"
+        type="email"
+        value="<%= tutor.email || '' %>">
+
+      <label class="form-label" for="endereco">Endereço</label>
+      <input
+        class="form-control mb-3"
+        id="endereco"
+        name="endereco"
+        value="<%= tutor.endereco || '' %>">
+
+      <label class="form-label" for="ativo">Situação</label>
+      <select class="form-select mb-3" id="ativo" name="ativo">
+        <option value="true" <%= String(tutor.ativo) === 'true' ? 'selected' : '' %>>
+          Ativo
+        </option>
+        <option value="false" <%= String(tutor.ativo) === 'false' ? 'selected' : '' %>>
+          Inativo
+        </option>
+      </select>
+
+      <div>
+        <button class="btn btn-vetcare" type="submit">Salvar</button>
+        <a class="btn btn-outline-secondary" href="/tutores">Cancelar</a>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

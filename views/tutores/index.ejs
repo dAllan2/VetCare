@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutores | VetCare</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-dark navbar-vetcare">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="/">🐾 VetCare</a>
+      <a class="nav-link text-white" href="/">Dashboard</a>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h2 mb-0">Tutores</h1>
+      <a class="btn btn-vetcare" href="/tutores/novo">Novo tutor</a>
+    </div>
+
+    <% if (sucesso) { %>
+      <div class="alert alert-success"><%= sucesso %></div>
+    <% } %>
+
+    <% if (aviso) { %>
+      <div class="alert alert-warning"><%= aviso %></div>
+    <% } %>
+
+    <form action="/tutores" method="GET" class="d-flex gap-2 mb-3">
+      <input
+        class="form-control"
+        name="busca"
+        value="<%= busca %>"
+        placeholder="Pesquisar por nome, telefone ou e-mail">
+      <button class="btn btn-vetcare" type="submit">Pesquisar</button>
+      <a class="btn btn-outline-secondary" href="/tutores">Limpar</a>
+    </form>
+
+    <section class="card shadow-sm">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Telefone</th>
+              <th>E-mail</th>
+              <th>Endereço</th>
+              <th>Situação</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% tutores.forEach((tutor) => { %>
+              <tr>
+                <td><%= tutor.nome %></td>
+                <td><%= tutor.telefone %></td>
+                <td><%= tutor.email || '-' %></td>
+                <td><%= tutor.endereco || '-' %></td>
+                <td>
+                  <span class="badge text-bg-<%= tutor.ativo ? 'success' : 'secondary' %>">
+                    <%= tutor.ativo ? 'Ativo' : 'Inativo' %>
+                  </span>
+                </td>
+                <td>
+                  <div class="d-flex gap-2">
+                    <a
+                      class="btn btn-sm btn-outline-primary"
+                      href="/tutores/<%= tutor._id %>/editar">
+                      Editar
+                    </a>
+
+                    <form
+                      action="/tutores/<%= tutor._id %>?_method=DELETE"
+                      method="POST"
+                      onsubmit="return confirm('Deseja excluir este tutor?')">
+                      <button class="btn btn-sm btn-outline-danger" type="submit">
+                        Excluir
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+
+            <% if (tutores.length === 0) { %>
+              <tr>
+                <td colspan="6" class="text-center text-secondary py-4">
+                  Nenhum tutor encontrado.
+                </td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

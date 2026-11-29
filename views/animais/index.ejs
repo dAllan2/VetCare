@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animais | VetCare</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-dark navbar-vetcare">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="/">🐾 VetCare</a>
+      <div class="d-flex gap-3">
+        <a class="nav-link text-white" href="/">Dashboard</a>
+        <a class="nav-link text-white" href="/tutores">Tutores</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h2 mb-0">Animais</h1>
+      <a class="btn btn-vetcare" href="/animais/novo">Novo animal</a>
+    </div>
+
+    <% if (sucesso) { %>
+      <div class="alert alert-success"><%= sucesso %></div>
+    <% } %>
+
+    <% if (aviso) { %>
+      <div class="alert alert-warning"><%= aviso %></div>
+    <% } %>
+
+    <form action="/animais" method="GET" class="d-flex gap-2 mb-3">
+      <input
+        class="form-control"
+        name="busca"
+        value="<%= busca %>"
+        placeholder="Pesquisar por animal, espécie, raça ou tutor">
+      <button class="btn btn-vetcare" type="submit">Pesquisar</button>
+      <a class="btn btn-outline-secondary" href="/animais">Limpar</a>
+    </form>
+
+    <section class="card shadow-sm">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Espécie</th>
+              <th>Raça</th>
+              <th>Nascimento</th>
+              <th>Tutor</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% animais.forEach((animal) => { %>
+              <tr>
+                <td><%= animal.nome %></td>
+                <td><%= animal.especie %></td>
+                <td><%= animal.raca || '-' %></td>
+                <td>
+                  <%= animal.dataNascimento
+                    ? new Date(animal.dataNascimento).toLocaleDateString('pt-BR', { timeZone: 'UTC' })
+                    : '-' %>
+                </td>
+                <td><%= animal.tutorId ? animal.tutorId.nome : '-' %></td>
+                <td>
+                  <div class="d-flex gap-2">
+                    <a
+                      class="btn btn-sm btn-outline-primary"
+                      href="/animais/<%= animal._id %>/editar">
+                      Editar
+                    </a>
+
+                    <form
+                      action="/animais/<%= animal._id %>?_method=DELETE"
+                      method="POST"
+                      onsubmit="return confirm('Deseja excluir este animal?')">
+                      <button class="btn btn-sm btn-outline-danger" type="submit">
+                        Excluir
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+
+            <% if (animais.length === 0) { %>
+              <tr>
+                <td colspan="6" class="text-center text-secondary py-4">
+                  Nenhum animal encontrado.
+                </td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

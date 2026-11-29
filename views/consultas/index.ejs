@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consultas | VetCare</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-dark navbar-vetcare">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="/">🐾 VetCare</a>
+      <div class="d-flex gap-3">
+        <a class="nav-link text-white" href="/">Dashboard</a>
+        <a class="nav-link text-white" href="/tutores">Tutores</a>
+        <a class="nav-link text-white" href="/animais">Animais</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h2 mb-0">Consultas</h1>
+      <a class="btn btn-vetcare" href="/consultas/novo">Nova consulta</a>
+    </div>
+
+    <% if (sucesso) { %>
+      <div class="alert alert-success"><%= sucesso %></div>
+    <% } %>
+
+    <% if (aviso) { %>
+      <div class="alert alert-warning"><%= aviso %></div>
+    <% } %>
+
+    <form action="/consultas" method="GET" class="row g-2 mb-3">
+      <div class="col-md-3">
+        <input
+          class="form-control"
+          name="animal"
+          value="<%= filtros.animal %>"
+          placeholder="Nome do animal">
+      </div>
+
+      <div class="col-md-3">
+        <input
+          class="form-control"
+          name="veterinario"
+          value="<%= filtros.veterinario %>"
+          placeholder="Veterinário">
+      </div>
+
+      <div class="col-md-2">
+        <input
+          class="form-control"
+          type="date"
+          name="data"
+          value="<%= filtros.data %>">
+      </div>
+
+      <div class="col-md-2">
+        <select class="form-select" name="situacao">
+          <option value="">Todas as situações</option>
+          <% situacoes.forEach((situacao) => { %>
+            <option
+              value="<%= situacao %>"
+              <%= filtros.situacao === situacao ? 'selected' : '' %>>
+              <%= situacao %>
+            </option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="col-md-2 d-flex gap-2">
+        <button class="btn btn-vetcare" type="submit">Filtrar</button>
+        <a class="btn btn-outline-secondary" href="/consultas">Limpar</a>
+      </div>
+    </form>
+
+    <section class="card shadow-sm">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Data e hora</th>
+              <th>Animal</th>
+              <th>Tutor</th>
+              <th>Veterinário</th>
+              <th>Motivo</th>
+              <th>Situação</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% consultas.forEach((consulta) => { %>
+              <tr>
+                <td>
+                  <%= new Date(consulta.dataHora).toLocaleString('pt-BR', {
+                    timeZone: fuso,
+                    dateStyle: 'short',
+                    timeStyle: 'short'
+                  }) %>
+                </td>
+                <td><%= consulta.animalId ? consulta.animalId.nome : '-' %></td>
+                <td>
+                  <%= consulta.animalId && consulta.animalId.tutorId
+                    ? consulta.animalId.tutorId.nome
+                    : '-' %>
+                </td>
+                <td><%= consulta.veterinario %></td>
+                <td><%= consulta.motivo %></td>
+                <td><span class="badge text-bg-primary"><%= consulta.situacao %></span></td>
+                <td>
+                  <div class="d-flex gap-2">
+                    <a
+                      class="btn btn-sm btn-outline-primary"
+                      href="/consultas/<%= consulta._id %>/editar">
+                      Editar
+                    </a>
+
+                    <form
+                      action="/consultas/<%= consulta._id %>?_method=DELETE"
+                      method="POST"
+                      onsubmit="return confirm('Deseja excluir esta consulta?')">
+                      <button class="btn btn-sm btn-outline-danger" type="submit">
+                        Excluir
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+
+            <% if (consultas.length === 0) { %>
+              <tr>
+                <td colspan="7" class="text-center text-secondary py-4">
+                  Nenhuma consulta encontrada.
+                </td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

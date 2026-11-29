@@ -1,0 +1,177 @@
+:root {
+  --vet-verde: #0f766e;
+  --vet-verde-escuro: #115e59;
+  --vet-fundo: #f3f7f6;
+  --vet-texto: #243331;
+  --vet-borda: #e3ebe8;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--vet-fundo);
+  color: var(--vet-texto);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.navbar-vetcare {
+  background: linear-gradient(
+    110deg,
+    var(--vet-verde-escuro),
+    var(--vet-verde)
+  );
+  box-shadow: 0 3px 12px rgb(20 50 45 / 14%);
+}
+
+.navbar-vetcare .navbar-brand {
+  letter-spacing: 0.2px;
+}
+
+.navbar-vetcare .nav-link {
+  border-radius: 8px;
+  padding-right: 12px;
+  padding-left: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.navbar-vetcare .nav-link:hover,
+.navbar-vetcare .nav-link.active {
+  background: rgb(255 255 255 / 15%);
+}
+
+main.container {
+  padding-top: 2rem !important;
+  padding-bottom: 2.5rem !important;
+}
+
+h1,
+h2,
+h3 {
+  color: #183b36;
+  font-weight: 700;
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid var(--vet-borda);
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgb(30 60 54 / 6%) !important;
+}
+
+.card-resumo {
+  border-left: 5px solid var(--vet-verde);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-resumo:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgb(30 60 54 / 12%) !important;
+}
+
+.card-resumo .card-body {
+  padding: 1.25rem;
+}
+
+.numero {
+  color: var(--vet-verde);
+}
+
+.card-header {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--vet-borda);
+  background: #fff;
+  color: #183b36;
+}
+
+.table {
+  --bs-table-bg: #fff;
+  --bs-table-hover-bg: #f2f8f6;
+}
+
+.table thead th {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--vet-borda);
+  background: #f8fbfa;
+  color: #47615c;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  padding: 0.9rem 1rem;
+  border-color: #edf2f0;
+  vertical-align: middle;
+}
+
+.btn-vetcare {
+  border: 1px solid var(--vet-verde);
+  background: var(--vet-verde);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-vetcare:hover,
+.btn-vetcare:focus {
+  border-color: var(--vet-verde-escuro);
+  background: var(--vet-verde-escuro);
+  color: #fff;
+}
+
+.btn,
+.form-control,
+.form-select {
+  border-radius: 8px;
+}
+
+.form-control,
+.form-select {
+  min-height: 42px;
+  border-color: #d7e2de;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #5aaca1;
+  box-shadow: 0 0 0 0.2rem rgb(15 118 110 / 14%);
+}
+
+form.card {
+  max-width: 760px;
+  padding: 1.5rem;
+}
+
+form.card .form-label {
+  margin-bottom: 0.4rem;
+  color: #35514b;
+  font-weight: 600;
+}
+
+.alert {
+  border: 0;
+  border-radius: 10px;
+}
+
+.badge {
+  padding: 0.45em 0.7em;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+@media (max-width: 576px) {
+  main.container {
+    padding-top: 1.25rem !important;
+  }
+
+  .table tbody td {
+    padding: 0.75rem;
+  }
+
+  form.card {
+    padding: 1rem;
+  }
+
+  .navbar-vetcare .container {
+    gap: 0.5rem;
+  }
+}
